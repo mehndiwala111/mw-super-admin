@@ -2,30 +2,13 @@
 
 import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable, Column } from "@/components/admin/DataTable";
-import { sampleLeads } from "@/lib/mock-data/leads";
-
-interface AssignmentRow {
-  id: string;
-  leadId: string;
-  artistName: string;
-  city: string;
-  assignedBy: string;
-  assignedAt: string;
-  method: string;
-}
-
-const rows: AssignmentRow[] = sampleLeads.slice(0, 15).map((l, i) => ({
-  id: `assign-${i}`,
-  leadId: l.id,
-  artistName: ["Ritu Verma", "Meera Singh", "Nisha Kapoor"][i % 3],
-  city: l.city,
-  assignedBy: i % 2 === 0 ? "System (auto)" : "Rahul Mehta",
-  assignedAt: l.date,
-  method: i % 2 === 0 ? "Auto-match" : "Manual",
-}));
+import { useDataStore } from "@/lib/data-store";
+import type { AssignmentLogEntry } from "@/lib/types";
 
 export default function AssignmentLogPage() {
-  const columns: Column<AssignmentRow>[] = [
+  const { assignmentLog } = useDataStore();
+
+  const columns: Column<AssignmentLogEntry>[] = [
     { key: "lead", header: "Lead ID", render: (r) => r.leadId },
     { key: "artist", header: "Artist", render: (r) => r.artistName },
     { key: "city", header: "City", render: (r) => r.city },
@@ -36,8 +19,11 @@ export default function AssignmentLogPage() {
 
   return (
     <div>
-      <PageHeader title="Lead Assignment Log" subtitle="History of lead-to-artist assignments" />
-      <DataTable data={rows} columns={columns} />
+      <PageHeader
+        title="Lead Assignment Log"
+        subtitle="History of lead-to-artist assignments (includes direct lead assignments)"
+      />
+      <DataTable data={assignmentLog} columns={columns} />
     </div>
   );
 }

@@ -50,6 +50,7 @@ const navItems = [
     children: [
       { href: "/admin/leads/fake-reports", label: "Fake Lead Reports" },
       { href: "/admin/leads/assignment-log", label: "Lead Assignment Log" },
+      { href: "/admin/leads/direct", label: "Direct Leads" },
     ],
   },
   {

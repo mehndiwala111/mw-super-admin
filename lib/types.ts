@@ -45,6 +45,8 @@ export interface Artist {
   plan: "Free" | "Starter" | "Professional" | "Premium";
   leadsUsed: number;
   walletBalance: number;
+  /** Average rating for admin assignment UI (optional mock) */
+  rating?: number;
   verified: boolean;
   recommended: boolean;
   suspensionReason?: string;
@@ -75,6 +77,45 @@ export interface Lead {
   occasion: string;
   date: string;
   status: string;
+}
+
+/** Platform enquiry from "Send Enquiry to MehndiWalaa" — assigned manually by admin */
+export interface DirectLead {
+  id: string;
+  clientName: string;
+  phone: string;
+  city: string;
+  locality?: string;
+  occasion: string;
+  budgetMin?: number;
+  budgetMax?: number;
+  preferredDate?: string;
+  notes?: string;
+  status: "unassigned" | "assigned" | "closed";
+  assignedArtistId?: string;
+  assignedArtistName?: string;
+  assignedAt?: string;
+  /** Admin note passed to artist on assignment */
+  artistNote?: string;
+  /** When reassigned, last artist who had the lead */
+  previousArtistName?: string;
+  previousAssignedAt?: string;
+  /** If assigned and false, UI may show "no response" after SLA (see `hoursNoResponse`) */
+  artistAcknowledged?: boolean;
+  /** Mock/demo: hours since assignment without artist response (triggers reassign UI) */
+  hoursNoResponse?: number;
+  createdAt: string;
+  closedNote?: string;
+}
+
+export interface AssignmentLogEntry {
+  id: string;
+  leadId: string;
+  artistName: string;
+  city: string;
+  assignedBy: string;
+  assignedAt: string;
+  method: string;
 }
 
 export interface Booking {
