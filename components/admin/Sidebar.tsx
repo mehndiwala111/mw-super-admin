@@ -22,6 +22,10 @@ import {
   ChevronDown,
   X,
   Menu,
+  ShoppingBag,
+  LayoutGrid,
+  FolderOpen,
+  Plus,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -52,6 +56,15 @@ const navItems = [
       { href: "/admin/leads/assignment-log", label: "Lead Assignment Log" },
       { href: "/admin/leads/direct", label: "Direct Leads" },
     ],
+  },
+  {
+  label: "Store",
+  icon: ShoppingBag,
+  children: [
+    { label: "All Products", href: "/admin/store/products", icon: LayoutGrid },
+    { label: "Add Product",  href: "/admin/store/products/add", icon: Plus },
+    { label: "Categories",   href: "/admin/store/categories", icon: FolderOpen },
+  ],
   },
   {
     label: "Finance & Wallet",
